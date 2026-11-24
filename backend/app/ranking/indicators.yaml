@@ -1,0 +1,53 @@
+# Country-comparison indicators for the ranking engine (application layer, NOT part of the A/B benchmark).
+#
+# Every value needs: value, source_url (official), as_of, verified.
+# Values below were entered from the team's working knowledge on 2026-11-24 and are verified: false.
+# The UI shows UNVERIFIED next to every such value. Check each against the official source and set
+# verified: true (and the date you checked) before any demo or report.
+
+indicators:
+  - id: headline_cit_rate
+    name: Headline corporate income tax rate (%)
+    direction: cost            # lower is better
+    unit: "%"
+    description: >-
+      Standard statutory rate on company profits. Ignores reduced rates, local surcharges unless stated,
+      Pillar Two top-up tax, incentives and the tax base. Not an effective tax rate.
+    values:
+      CZ: {value: 21.0, as_of: "2026", verified: false,
+           source_url: "https://www.financnisprava.cz/",
+           note: "Standard rate under Act 586/1992 Coll."}
+      SK: {value: 21.0, as_of: "2026", verified: false,
+           source_url: "https://www.financnasprava.sk/",
+           note: "Standard rate; 10% for small turnover and 24% above a turnover threshold also apply. Check thresholds."}
+      DE: {value: 29.9, as_of: "2026", verified: false,
+           source_url: "https://www.gesetze-im-internet.de/kstg_1977/",
+           note: "15% corporation tax + 5.5% solidarity surcharge + average municipal trade tax (varies by municipality)."}
+      IE: {value: 12.5, as_of: "2026", verified: false,
+           source_url: "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/index.aspx",
+           note: "Trading income. 25% on non-trading income; 15% minimum for in-scope Pillar Two groups."}
+      EE: {value: 22.0, as_of: "2026", verified: false,
+           source_url: "https://www.emta.ee/en",
+           note: "Charged on distributed profits only (retained profits untaxed). Check whether a rate change applies in 2026."}
+      NL: {value: 25.8, as_of: "2026", verified: false,
+           source_url: "https://business.gov.nl/regulation/corporate-income-tax/",
+           note: "Upper rate; 19% applies to the first band of taxable profit."}
+
+  - id: min_share_capital_eur
+    name: Minimum share capital, private limited company (EUR)
+    direction: cost
+    unit: EUR
+    description: Statutory minimum share capital for the standard private limited-liability form.
+    values:
+      CZ: {value: 0.04, as_of: "2026", verified: false, source_url: "https://www.e-sbirka.cz/sb/2012/90",
+           note: "s.r.o.: CZK 1 (converted, approximate)."}
+      SK: {value: 5000, as_of: "2026", verified: false, source_url: "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1991/513/",
+           note: "s.r.o."}
+      DE: {value: 25000, as_of: "2026", verified: false, source_url: "https://www.gesetze-im-internet.de/gmbhg/BJNR004770892.html",
+           note: "GmbH (s. 5 GmbHG). The UG variant can start from EUR 1 with reserve obligations."}
+      IE: {value: 1, as_of: "2026", verified: false, source_url: "https://www.irishstatutebook.ie/eli/2014/act/38/enacted/en/html",
+           note: "LTD: no statutory minimum; at least one share."}
+      EE: {value: 0.01, as_of: "2026", verified: false, source_url: "https://www.riigiteataja.ee/en/",
+           note: "OÜ."}
+      NL: {value: 0.01, as_of: "2026", verified: false, source_url: "https://wetten.overheid.nl/BWBR0003045/",
+           note: "BV."}

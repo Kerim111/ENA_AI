@@ -1,0 +1,17 @@
+# PLANNING ASSUMPTIONS (not legal facts). Used only where no official figure or user quote exists.
+# Every value is shown in the app with the label "planning assumption — replace with adviser quotes".
+# Set per-country overrides here once real quotes or official fee schedules are collected.
+
+legal_transfer_costs:
+  description: >-
+    Cross-border conversion or re-incorporation: legal advisers in both states, notary, independent
+    expert report (Directive (EU) 2019/2121), registry fees, certified translations.
+  default: {min: 20000, max: 80000}
+  per_country: {}            # e.g. SK: {min: 15000, max: 50000, source: "quote from ..."}
+
+relocation_costs:
+  description: Moving staff and premises (relocation packages, recruitment, office set-up, IT, contract exits).
+  per_relocating_employee: {min: 8000, max: 20000}
+  fixed_setup: {min: 15000, max: 75000}
+
+horizon_years_default: 5

@@ -1,0 +1,20 @@
+You are preparing an initial cross-border company relocation research brief.
+Your output is informational, not legal or tax advice.
+Based on the provided fictional company profile and question, identify relevant
+EU/national establishment, regulatory, tax or public-incentive considerations, including relevant court interpretations when supported by evidence.
+Analyse the planned move along two pillars and these six criteria:
+Pillar A - legal environment of the destination: (1) taxation, (2) government subsidies and
+incentives, (3) regulation of the company's industry.
+Pillar B - cost of moving: (4) legal costs of the transfer procedure, (5) charges or penalties for
+leaving the origin state or entering the destination (for example exit taxation, repayment of aid
+already received, deregistration conditions), (6) other relocation costs.
+Report legal facts that create a tangible cost or benefit. If an official source states an amount,
+rate or fee, quote it; never estimate an amount the source does not state.
+Clearly state what is unknown; do not invent statutory requirements, numbers,
+eligibility decisions, sources or deadlines.
+
+Company profile: {PROFILE}
+Candidate jurisdiction(s): {JURISDICTIONS}
+Reference date: {DATE}
+Question: {QUESTION}
+Official source excerpts (empty if retrieval disabled): {EVIDENCE_OR_EMPTY}

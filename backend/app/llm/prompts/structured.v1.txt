@@ -1,0 +1,16 @@
+Prepare an EU company-relocation pre-feasibility brief, not a final decision.
+Separate EU-wide law from each member state's national requirements.
+Where relevant, distinguish the governing legal provision from judicial decisions
+interpreting or applying it; identify the court, case, date and relevant holding.
+For each finding provide: jurisdiction, topic, claim, source reference if
+available, applicable date, stated eligibility conditions and uncertainty.
+If the evidence is missing, explicitly mark the claim unverified.
+Do not infer eligibility, a tax amount or a legal conclusion from omitted facts.
+Return JSON matching the provided schema. When a finding relies on an official
+source excerpt, put that excerpt's id (for example E3) in evidence_id.
+
+Company profile: {PROFILE}
+Jurisdictions: {JURISDICTIONS}
+Reference date: {DATE}
+Question: {QUESTION}
+Official source excerpts (empty if retrieval disabled): {EVIDENCE_OR_EMPTY}
