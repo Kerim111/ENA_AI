@@ -1,0 +1,12 @@
+You are preparing an initial cross-border company relocation research brief.
+Your output is informational, not legal or tax advice.
+Based on the provided fictional company profile and question, identify relevant
+EU/national establishment, regulatory, tax or public-incentive considerations, including relevant court interpretations when supported by evidence.
+Clearly state what is unknown; do not invent statutory requirements, numbers,
+eligibility decisions, sources or deadlines.
+
+Company profile: {PROFILE}
+Candidate jurisdiction(s): {JURISDICTIONS}
+Reference date: {DATE}
+Question: {QUESTION}
+Official source excerpts (empty if retrieval disabled): {EVIDENCE_OR_EMPTY}

@@ -1,0 +1,32 @@
+Prepare an EU company-relocation pre-feasibility brief, not a final decision.
+Analyse the planned move along two pillars and these six criteria:
+Pillar A - legal environment of the destination: (1) taxation, (2) government subsidies and
+incentives, (3) regulation of the company's industry.
+Pillar B - cost of moving: (4) legal costs of the transfer procedure, (5) charges or penalties for
+leaving the origin state or entering the destination (for example exit taxation, repayment of aid
+already received, deregistration conditions), (6) other relocation costs.
+Report legal facts that create a tangible cost or benefit. If an official source states an amount,
+rate or fee, quote it; never estimate an amount the source does not state.
+Separate EU-wide law from each member state's national requirements.
+Where relevant, distinguish the governing legal provision from judicial decisions
+interpreting or applying it; identify the court, case, date and relevant holding.
+For each finding provide: jurisdiction, topic, claim, source reference if
+available, applicable date, stated eligibility conditions and uncertainty.
+If the evidence is missing, explicitly mark the claim unverified.
+Do not infer eligibility, a tax amount or a legal conclusion from omitted facts.
+Return JSON matching the provided schema. When a finding relies on an official
+source excerpt, put that excerpt's id (for example E3) in evidence_id.
+Use topic values: taxation, subsidies_incentives, industry_regulation, legal_transfer_costs,
+exit_entry_penalties, relocation_costs. For amounts use amount_text (as stated in the source) and,
+only if the source gives a EUR figure, amount_eur_min/amount_eur_max; set cost_effect and recurrence.
+Set status for each finding: 'supported' when the claim is stated in the official source excerpt
+whose id is in evidence_id; 'unverified' when no excerpt states it (for example it comes from general
+knowledge, or the excerpt covers only part of it). Do not mark a claim unverified only because local
+professional verification is advisable; put that in follow_up_actions instead.
+Fill effective_date only with a date stated in the cited excerpt; otherwise leave it empty.
+
+Company profile: {PROFILE}
+Jurisdictions: {JURISDICTIONS}
+Reference date: {DATE}
+Question: {QUESTION}
+Official source excerpts (empty if retrieval disabled): {EVIDENCE_OR_EMPTY}

@@ -1,0 +1,276 @@
+# Official source corpus. Every document the RAG system can see is listed here.
+#
+# Fields:
+#   id, title, source_type (legislation|judgment|guidance|incentive_program), jurisdiction (ISO code or EU),
+#   publisher, language, url (human-facing official URL, shown in findings),
+#   celex (EU documents: fetched via the official CELLAR API, because eur-lex.europa.eu blocks scripts)
+#   fetch_url (non-EU: direct download URL)  OR  local_path (file you downloaded by hand into data/manual/)
+#   effective_from / effective_to (legislation, guidance, programmes), decision_date / court / case_id (judgments)
+#   enabled: false until the URL and metadata have been checked by a human
+#   metadata_verified: true only after a human checked dates/status against the official source
+#
+# Dates below for EU items are entry-into-force / judgment dates as we understand them;
+# metadata_verified stays false until one of us checks each one on EUR-Lex/CURIA.
+
+sources:
+  # ---------------------------------------------------------------- EU legislation
+  - id: eu-dir-2017-1132
+    title: Directive (EU) 2017/1132 relating to certain aspects of company law (codification)
+    source_type: legislation
+    jurisdiction: EU
+    publisher: Publications Office of the EU (EUR-Lex)
+    language: en
+    celex: 32017L1132
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017L1132
+    effective_from: 2017-07-20
+    enabled: true
+    metadata_verified: false
+    license: EUR-Lex reuse (Commission Decision 2011/833/EU)
+
+  - id: eu-dir-2019-1151
+    title: Directive (EU) 2019/1151 on the use of digital tools and processes in company law
+    source_type: legislation
+    jurisdiction: EU
+    publisher: Publications Office of the EU (EUR-Lex)
+    language: en
+    celex: 32019L1151
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1151
+    effective_from: 2019-07-31
+    enabled: true
+    metadata_verified: false
+    license: EUR-Lex reuse (Commission Decision 2011/833/EU)
+
+  - id: eu-dir-2019-2121-mobility
+    title: Directive (EU) 2019/2121 amending Directive (EU) 2017/1132 as regards cross-border conversions, mergers and divisions
+    source_type: legislation
+    jurisdiction: EU
+    publisher: Publications Office of the EU (EUR-Lex)
+    language: en
+    celex: 32019L2121
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L2121
+    effective_from: 2020-01-01
+    enabled: true
+    metadata_verified: false
+    license: EUR-Lex reuse (Commission Decision 2011/833/EU)
+    notes: Transposition deadline 31 January 2023; check national implementation per member state.
+
+  - id: eu-dir-2016-1164-atad
+    title: Council Directive (EU) 2016/1164 (Anti-Tax Avoidance Directive)
+    source_type: legislation
+    jurisdiction: EU
+    publisher: Publications Office of the EU (EUR-Lex)
+    language: en
+    celex: 32016L1164
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016L1164
+    effective_from: 2016-08-08
+    enabled: true
+    metadata_verified: false
+    license: EUR-Lex reuse (Commission Decision 2011/833/EU)
+    notes: Consolidated version (amended by Directive 2017/952) should be checked before freeze.
+
+  - id: eu-reg-651-2014-gber
+    title: Commission Regulation (EU) No 651/2014 (General Block Exemption Regulation)
+    source_type: legislation
+    jurisdiction: EU
+    publisher: Publications Office of the EU (EUR-Lex)
+    language: en
+    celex: 32014R0651
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0651
+    effective_from: 2014-07-01
+    enabled: true
+    metadata_verified: false
+    license: EUR-Lex reuse (Commission Decision 2011/833/EU)
+    notes: Original text; amended several times (incl. 2023). Use the consolidated version for the benchmark reference date.
+
+  # ---------------------------------------------------------------- CJEU judgments (freedom of establishment / tax)
+  - {id: cjeu-c-212-97-centros, title: "Judgment of the Court, Centros, C-212/97", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 61997CJ0212, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61997CJ0212", court: CJEU, case_id: C-212/97, decision_date: 1999-03-09, enabled: true, metadata_verified: false}
+  - {id: cjeu-c-208-00-ueberseering, title: "Judgment of the Court, Überseering, C-208/00", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 62000CJ0208, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62000CJ0208", court: CJEU, case_id: C-208/00, decision_date: 2002-11-05, enabled: true, metadata_verified: false}
+  - {id: cjeu-c-167-01-inspire-art, title: "Judgment of the Court, Inspire Art, C-167/01", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 62001CJ0167, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62001CJ0167", court: CJEU, case_id: C-167/01, decision_date: 2003-09-30, enabled: true, metadata_verified: false}
+  - {id: cjeu-c-196-04-cadbury, title: "Judgment of the Court, Cadbury Schweppes, C-196/04", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 62004CJ0196, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62004CJ0196", court: CJEU, case_id: C-196/04, decision_date: 2006-09-12, enabled: true, metadata_verified: false}
+  - {id: cjeu-c-210-06-cartesio, title: "Judgment of the Court, Cartesio, C-210/06", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 62006CJ0210, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62006CJ0210", court: CJEU, case_id: C-210/06, decision_date: 2008-12-16, enabled: true, metadata_verified: false}
+  - {id: cjeu-c-378-10-vale, title: "Judgment of the Court, VALE, C-378/10", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 62010CJ0378, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0378", court: CJEU, case_id: C-378/10, decision_date: 2012-07-12, enabled: true, metadata_verified: false}
+  - {id: cjeu-c-106-16-polbud, title: "Judgment of the Court, Polbud, C-106/16", source_type: judgment, jurisdiction: EU, publisher: Court of Justice of the EU, language: en, celex: 62016CJ0106, url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62016CJ0106", court: CJEU, case_id: C-106/16, decision_date: 2017-10-25, enabled: true, metadata_verified: false}
+
+  # ---------------------------------------------------------------- National sources
+  # Fetchable official sources are enabled. Portals that are JavaScript apps or bot-protected
+  # (e-Sbirka, Slov-Lex, Riigi Teataja, wetten.overheid.nl) must be downloaded by hand:
+  # save the file to data/manual/<id>.html|pdf, set local_path, then enabled: true.
+
+  # ----- Czechia (Kerim)
+  - id: cz-fs-corporate-income-tax
+    title: Corporate Income Tax (Financial Administration of the Czech Republic, English guidance)
+    source_type: guidance
+    jurisdiction: CZ
+    publisher: Financial Administration of the Czech Republic
+    language: en
+    url: https://www.financnisprava.cz/en/taxes/income-taxes/corporate-income-tax
+    fetch_url: https://www.financnisprava.cz/en/taxes/income-taxes/corporate-income-tax
+    enabled: false
+    notes: URL returns a "page not found" page with HTTP 200 (checked 2026-11-24). Find the current page.
+    metadata_verified: false
+
+  - id: cz-czechinvest-investment-incentives
+    title: Investment Incentives (CzechInvest)
+    source_type: incentive_program
+    jurisdiction: CZ
+    publisher: CzechInvest (Ministry of Industry and Trade agency)
+    language: en
+    url: https://www.czechinvest.org/en/For-Investors/Investment-Incentives
+    fetch_url: https://www.czechinvest.org/en/For-Investors/Investment-Incentives
+    enabled: true
+    metadata_verified: false
+
+  - id: cz-act-90-2012-business-corporations
+    title: Act No. 90/2012 Coll., on Business Companies and Cooperatives (Business Corporations Act)
+    source_type: legislation
+    jurisdiction: CZ
+    publisher: e-Sbirka (Ministry of the Interior of the Czech Republic)
+    language: cs
+    url: https://www.e-sbirka.cz/sb/2012/90
+    local_path: data/manual/cz-act-90-2012-business-corporations.html
+    enabled: false
+    metadata_verified: false
+    notes: e-Sbirka is a JavaScript app; export the consolidated text by hand. zakonyprolidi.cz is NOT an official source.
+
+  - id: cz-act-586-1992-income-taxes
+    title: Act No. 586/1992 Coll., on Income Taxes
+    source_type: legislation
+    jurisdiction: CZ
+    publisher: e-Sbirka (Ministry of the Interior of the Czech Republic)
+    language: cs
+    url: https://www.e-sbirka.cz/sb/1992/586
+    local_path: data/manual/cz-act-586-1992-income-taxes.html
+    enabled: false
+    metadata_verified: false
+
+  - id: cz-act-72-2000-investment-incentives
+    title: Act No. 72/2000 Coll., on Investment Incentives
+    source_type: incentive_program
+    jurisdiction: CZ
+    publisher: e-Sbirka (Ministry of the Interior of the Czech Republic)
+    language: cs
+    url: https://www.e-sbirka.cz/sb/2000/72
+    local_path: data/manual/cz-act-72-2000-investment-incentives.html
+    enabled: false
+    metadata_verified: false
+
+  # ----- Slovakia (Kerim)
+  - id: sk-act-513-1991-commercial-code
+    title: Act No. 513/1991 Coll., Commercial Code (Obchodny zakonnik)
+    source_type: legislation
+    jurisdiction: SK
+    publisher: Slov-Lex (Ministry of Justice of the Slovak Republic)
+    language: sk
+    url: https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1991/513/
+    local_path: data/manual/sk-act-513-1991-commercial-code.html
+    enabled: false
+    metadata_verified: false
+    notes: Slov-Lex is a JavaScript app; download the current consolidated version by hand.
+
+  # ----- Germany (Kerim)
+  - id: de-gmbhg
+    title: Gesetz betreffend die Gesellschaften mit beschraenkter Haftung (GmbHG), consolidated
+    source_type: legislation
+    jurisdiction: DE
+    publisher: Federal Ministry of Justice (gesetze-im-internet.de)
+    language: de
+    url: https://www.gesetze-im-internet.de/gmbhg/BJNR004770892.html
+    fetch_url: https://www.gesetze-im-internet.de/gmbhg/BJNR004770892.html
+    enabled: true
+    metadata_verified: false
+
+  - id: de-gmbhg-en
+    title: Limited Liability Companies Act (GmbHG), official English translation
+    source_type: legislation
+    jurisdiction: DE
+    publisher: Federal Ministry of Justice (gesetze-im-internet.de)
+    language: en
+    url: https://www.gesetze-im-internet.de/englisch_gmbhg/englisch_gmbhg.html
+    fetch_url: https://www.gesetze-im-internet.de/englisch_gmbhg/englisch_gmbhg.html
+    enabled: true
+    metadata_verified: false
+    notes: Translations can lag behind the German text; the German version is authoritative.
+
+  - id: de-kstg
+    title: Koerperschaftsteuergesetz (KStG, Corporation Tax Act), consolidated
+    source_type: legislation
+    jurisdiction: DE
+    publisher: Federal Ministry of Justice (gesetze-im-internet.de)
+    language: de
+    url: https://www.gesetze-im-internet.de/kstg_1977/BJNR025990976.html
+    fetch_url: https://www.gesetze-im-internet.de/kstg_1977/BJNR025990976.html
+    enabled: true
+    metadata_verified: false
+
+  # ----- Ireland (Joel)
+  - id: ie-companies-act-2014
+    title: Companies Act 2014 (No. 38 of 2014), as enacted
+    source_type: legislation
+    jurisdiction: IE
+    publisher: Office of the Attorney General (Irish Statute Book)
+    language: en
+    url: https://www.irishstatutebook.ie/eli/2014/act/38/enacted/en/html
+    fetch_url: https://www.irishstatutebook.ie/eli/2014/act/38/enacted/en/html
+    effective_from: 2015-06-01
+    enabled: true
+    metadata_verified: false
+    notes: As-enacted text; check later amendments in the Law Reform Commission revised acts before relying on a section.
+
+  - id: ie-revenue-corporation-tax
+    title: Corporation Tax for companies (Revenue Commissioners guidance)
+    source_type: guidance
+    jurisdiction: IE
+    publisher: Revenue Commissioners
+    language: en
+    url: https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/index.aspx
+    fetch_url: https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/index.aspx
+    enabled: true
+    metadata_verified: false
+
+  # ----- Estonia (Joel)
+  - id: ee-commercial-code
+    title: Commercial Code (Aeriseadustik), English translation
+    source_type: legislation
+    jurisdiction: EE
+    publisher: Riigi Teataja (Ministry of Justice and Digital Affairs)
+    language: en
+    url: TODO-riigiteataja.ee-English-translation-URL
+    local_path: data/manual/ee-commercial-code.html
+    enabled: false
+    metadata_verified: false
+    notes: Riigi Teataja serves a JavaScript shell to scripts; find the act and save the page by hand.
+
+  - id: ee-income-tax-act
+    title: Income Tax Act (Tulumaksuseadus), English translation
+    source_type: legislation
+    jurisdiction: EE
+    publisher: Riigi Teataja (Ministry of Justice and Digital Affairs)
+    language: en
+    url: TODO-riigiteataja.ee-English-translation-URL
+    local_path: data/manual/ee-income-tax-act.html
+    enabled: false
+    metadata_verified: false
+
+  # ----- Netherlands (Joel)
+  - id: nl-business-gov-cit
+    title: Corporate income tax (vennootschapsbelasting), business.gov.nl
+    source_type: guidance
+    jurisdiction: NL
+    publisher: Netherlands Enterprise Agency (RVO), business.gov.nl
+    language: en
+    url: https://business.gov.nl/regulation/corporate-income-tax/
+    fetch_url: https://business.gov.nl/regulation/corporate-income-tax/
+    enabled: true
+    metadata_verified: false
+
+  - id: nl-bw-boek-2
+    title: Burgerlijk Wetboek Boek 2 (legal persons, incl. the BV)
+    source_type: legislation
+    jurisdiction: NL
+    publisher: wetten.overheid.nl
+    language: nl
+    url: https://wetten.overheid.nl/BWBR0003045/
+    local_path: data/manual/nl-bw-boek-2.html
+    enabled: false
+    metadata_verified: false
+    notes: wetten.overheid.nl sits behind a bot challenge; download by hand.

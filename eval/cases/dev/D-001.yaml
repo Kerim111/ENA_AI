@@ -1,0 +1,31 @@
+# EXAMPLE dev case (template). Fictional company. Gold findings live OUTSIDE the repo in $RELOC_GOLD_DIR/D-001.yaml.
+case_id: D-001
+split: dev
+stratum: ordinary
+language: en
+topic: legal_transfer_costs
+template_family: saas-cross-border-conversion
+case_law_relevance: present
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Nordwind Analytics s.r.o.
+    industry: Software / SaaS
+    nace_code: "62.01"
+    planned_activity: >-
+      Move the registered office of an existing Czech limited liability company to another member state
+      while keeping the development team in Prague.
+    current_jurisdiction: CZ
+    legal_form_preference: private limited liability company
+    turnover_band: 2m_10m
+    staff_headcount: 35
+    has_rnd: true
+    rnd_description: Machine-learning features for logistics software
+    relocation_priorities: [legal certainty, low administrative burden, access to R&D incentives]
+  jurisdictions: [CZ, SK]
+  reference_date: 2026-11-01
+  question: >-
+    Can the company move only its registered office from Czechia to Slovakia without moving its real
+    head office, and which EU rules and court decisions are relevant to that cross-border conversion?
+  topics: [legal_transfer_costs, exit_entry_penalties, taxation]
+notes: Expected to involve Directive (EU) 2017/1132 as amended by 2019/2121 and CJEU Polbud (C-106/16).

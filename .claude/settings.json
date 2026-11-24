@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/gold/**)",
+      "Read(**/heldout/**)",
+      "Read(**/test_cases/**)",
+      "Read(~/study-private/**)",
+      "Edit(**/gold/**)",
+      "Edit(**/heldout/**)",
+      "Bash(cat:*gold*)",
+      "Bash(cat:*heldout*)"
+    ]
+  }
+}

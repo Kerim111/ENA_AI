@@ -1,0 +1,23 @@
+# TEMPLATE for a gold answer key. Copy to $RELOC_GOLD_DIR/<case_id>.yaml (OUTSIDE the repo).
+# Every finding must be checked by a human against the official source; an LLM may draft, never decide.
+case_id: D-001
+key_version: "1"
+verification_level: team_checked   # team_checked | dual_checked | expert_checked
+findings:
+  - finding_id: D-001-F1
+    claim: "<one atomic, testable statement>"
+    required: true
+    jurisdiction: EU
+    source_type: judgment           # legislation | judgment | guidance | incentive_program
+    source_url: "<official URL>"
+    source_excerpt: "<exact passage, with paragraph number>"
+    effective_date: null
+    case_law:
+      court: CJEU
+      case_id: C-106/16
+      decision_date: "2017-10-25"
+      relevant_holding: "<the court's actual holding, from the operative part or cited paragraphs>"
+      practical_implication: "<what it means for this company>"
+      applicability_limitations: "<facts/jurisdiction limits>"
+    severity_if_wrong: high
+notes: null
