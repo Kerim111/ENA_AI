@@ -4,7 +4,7 @@
 
 **Worksheet date:** 9 November 2026  
 **Submission deadline:** Mid-December 2026  
-**Study status:** Proposal and evaluation plan; empirical results pending.
+**Study status:** Test run completed on 11 December 2026. Results in sections K–O (automatic reference checks against official sources; no human correctness rating). The 60-case plan below was reduced before testing; see E.1.
 
 ## A. Project identity
 
@@ -90,9 +90,9 @@ Real-world economic outcomes, completeness of a relocation strategy, legal advic
 
 | System | Interface/API | Visible model/version | Tools enabled | Prompt adaptations | Date tested |
 | --- | --- | --- | --- | --- | --- |
-| **Local/controlled base LLM (A)** | Python inference API; local runtime proposed | Candidate: Qwen3 8B or another reproducible open-weight model; exact checkpoint/quantization TBD | Structured profile input; **no live search or retrieval evidence** | Baseline / structured / optimized | Not tested |
-| **Same LLM + official-source RAG (B)** | Same inference runtime/API | **Identical checkpoint and inference settings as A** | Official-source retrieval, jurisdiction/date filters, source snippets | Same three prompt conditions | Not tested |
-| Rule-based country scoring (application layer) | Deterministic code | Algorithm/version TBD | Explicit user weights and normalized, attributed input indicators | Not a model baseline | Not tested |
+| **Local/controlled base LLM (A)** | Ollama 0.40.18, local Python API | `qwen3:8b`, digest `500a1f067a9f`; num_ctx 16384, temperature 0.3, seed 42 | Structured profile input; **no live search or retrieval evidence** | Baseline / structured / optimized | 11 Dec 2026 |
+| **Same LLM + official-source RAG (B)** | Same inference runtime/API | **Identical checkpoint and inference settings as A** | Official-source retrieval, jurisdiction/date filters, source snippets | Same three prompt conditions | 11 Dec 2026 |
+| Rule-based country scoring (application layer) | Deterministic code | Fixed-weight two-pillar viability model (30/15/15/10/15/15) | Explicit user weights and normalized, attributed input indicators | Not a model baseline | Unit tests only |
 | ChatGPT (optional descriptive external reference) | UI/API TBD | Record visible exact version when used | Clearly document web/tool state | Same task-specific prompts where feasible | Not tested |
 | Gemini (optional descriptive external reference) | UI/API TBD | Record version | Tools TBD | Same task-specific prompts | Not tested |
 | Claude (optional descriptive external reference) | UI/API TBD | Record version | Tools TBD | Same task-specific prompts | Not tested |
@@ -162,14 +162,14 @@ contain no answers, the prompts, model, options and corpus were frozen before th
 
 | Stratum | Planned number | Actual number | How selected |
 | --- | ---: | --- | --- |
-| Ordinary | 30 | TBD | Common incorporation/regulatory questions with clear official references |
-| Difficult | 15 | TBD | Multiple eligibility constraints, cross-border tax caveats, EU/national law interaction and relevant judicial interpretation |
-| Edge or adversarial | 9 | TBD | Superseded rules, overturned or irrelevant judgments, invented grants, misleading source text, prompt injection in retrieved material |
-| Ambiguous or incomplete | 6 | TBD | Missing company size, activity, establishment status or tax-residency facts; abstention expected |
-| Czech | 12 | TBD | Czech-language or Czech-jurisdiction cases; **overlaps** with difficulty strata |
-| English | 36 | TBD | English-language cases across EU/national sources; overlaps with difficulty strata |
-| Mixed language | 12 | TBD | Company question and official source in different languages; overlaps with difficulty strata |
-| Other relevant stratum | At least 6 pilot EU member states; 3 topic groups | TBD | Establishment / tax-regulatory / grants-incentives; track whether relevant case law is present, absent or inconclusive |
+| Ordinary | 30 | 5 (test) | Common incorporation/regulatory questions with clear official references |
+| Difficult | 15 | 5 (test) | Multiple eligibility constraints, cross-border tax caveats, EU/national law interaction and relevant judicial interpretation |
+| Edge or adversarial | 9 | 1 (test) | Superseded rules, overturned or irrelevant judgments, invented grants, misleading source text, prompt injection in retrieved material |
+| Ambiguous or incomplete | 6 | 1 (test) | Missing company size, activity, establishment status or tax-residency facts; abstention expected |
+| Czech | 12 | 6 Czech-jurisdiction, 0 Czech-language | Czech-language or Czech-jurisdiction cases; **overlaps** with difficulty strata |
+| English | 36 | 12 | English-language cases across EU/national sources; overlaps with difficulty strata |
+| Mixed language | 12 | 0 | Company question and official source in different languages; overlaps with difficulty strata |
+| Other relevant stratum | At least 6 pilot EU member states; 3 topic groups | DE, IE, NL, CZ, SK, EE + SI (outside corpus); 6 topics | Establishment / tax-regulatory / grants-incentives; track whether relevant case law is present, absent or inconclusive |
 
 > Difficulty rows partition the 60 cases; language rows also partition the 60 cases independently. **These categories overlap across dimensions and must not be added together.** A six-country evaluation sample is a proposed practicality choice, **not** a restriction on the application's modular 27-country architecture. Exact pilot countries **TBD** after checking source availability and assessor capacity.
 
@@ -275,6 +275,9 @@ Store test prompts and gold labels separately from retrieval; do not view/test a
 
 ## G. Prompt-change log
 
+The table below is the original plan. The versions actually used and their evidence are logged in
+[`eval/prompt_changelog.md`](../eval/prompt_changelog.md): baseline v1, structured v3, optimized v4, frozen on 11 December 2026.
+
 | Version | Date | Change | Evidence | Expected effect | Actual validation effect | Retained? |
 | --- | --- | --- | --- | --- | --- | --- |
 | v0 | 2026-11-09 | Draft common baseline prompt | Initial research plan | Measure unaided model behavior | Not tested | Pending |
@@ -350,7 +353,7 @@ Only verified external outages or corrupted test setup may be excluded from the 
 - [x] Individual claim scores, severity and adjudication notes
 - [x] Rater code, scoring date, disagreement resolution and rubric version
 
-**Storage location:** Private project repository for code and synthetic cases; restricted-access local/encrypted study folder for evaluation logs and answer keys. Avoid committing secrets, private business documents or API keys. Specific institutional storage path **TBD**.
+**Storage location:** Public GitHub repository (github.com/Kerim111/ENA_AI) for code, fictional cases and aggregate results; raw run logs stay local (`eval/runs/` is git-ignored). Answer keys were planned for a folder outside the repo (`$RELOC_GOLD_DIR`); none were created. No secrets, private business documents or API keys are committed.
 
 **Anonymization and data-protection procedure:**
 
@@ -578,4 +581,4 @@ The country-comparison engine may use TOPSIS or AHP, with documented indicator p
 
 **Dossier output:** For each material finding, show the **legal basis**, **relevant judicial interpretation (if found)**, **practical implications**, **limits/uncertainties** and **official references**. Keep legislation, administrative guidance and court interpretation distinct.
 
-**Academic evaluation:** Include annotated case-law-relevant scenarios in the planned 60 cases without increasing total sample size. Assess whether the system identifies relevant decisions and accurately explains their effect, and record errors such as wrong jurisdiction, factually inapplicable precedents, superseded decisions and fabricated holdings. The exact number of case-law cases must be set before freezing the benchmark; no case-law performance result is claimed yet.
+**Academic evaluation:** Include annotated case-law-relevant scenarios in the planned 60 cases without increasing total sample size (reduced to 12 test cases, 3 with case-law relevance; see E.1). Assess whether the system identifies relevant decisions and accurately explains their effect, and record errors such as wrong jurisdiction, factually inapplicable precedents, superseded decisions and fabricated holdings. The exact number of case-law cases must be set before freezing the benchmark; no case-law performance result is claimed yet.

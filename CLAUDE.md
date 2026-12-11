@@ -25,7 +25,8 @@ Primary experiment: **same local LLM, RAG off vs RAG on**, three prompt variants
 ## Layout
 - `backend/app/` — schemas, config, `llm/` (Ollama client, prompts), `retrieval/` (index + hybrid search), `pipeline.py`, `main.py` (API)
 - `ingest/` — `sources.yaml`, `fetch.py`, `build_index.py`
-- `eval/` — `cases/{dev,val}`, `harness/` (run, blind, metrics), `rubric.md`, `freeze.md`, `prompt_changelog.md`
+- `eval/` — `cases/{dev,test}` (fictional; test set frozen 11 Dec 2026), `harness/` (run, blind, metrics, autocheck, chart), `rubric.md`, `freeze.md`, `prompt_changelog.md`
+- `cloud/` — scripts for the frozen test run on a rented GPU; `docs/results/` — test-run results
 - `docs/ai_usage_log.md` — log what each AI tool did and what a human checked.
 
 ## Before you finish a task
