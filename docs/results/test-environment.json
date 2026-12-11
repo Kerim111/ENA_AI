@@ -1,0 +1,50 @@
+{
+  "git": {
+    "commit": "b7eea0e07160940167f9ffcb233ec26e34879ad5",
+    "dirty": false,
+    "source": "COMMIT file written by cloud/make_bundle.sh (the bundle has no .git)"
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "cpu": null,
+    "memory_gb": null,
+    "gpu": "NVIDIA GeForce RTX 4090 (Runpod Secure Cloud, EU-RO-1)"
+  },
+  "runtime": "ollama",
+  "runtime_version": "0.40.18",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "temperature": 0.3,
+    "top_p": 0.8,
+    "seed": 42
+  },
+  "embed_model": "bge-m3",
+  "index_snapshot": "20261124-50104dceba",
+  "prompt_versions": {
+    "baseline": "v1",
+    "structured": "v3",
+    "optimized": "v4"
+  },
+  "prompt_template_hashes": {
+    "baseline": "f3d421c3c9b58b0a",
+    "structured": "f43dbf1b9b979a7d",
+    "optimized": "a07dd5a335b5d795"
+  },
+  "split": "test",
+  "n_cases": 12,
+  "exploratory": false,
+  "fake_llm": false,
+  "started_at": "2026-12-11T11:39Z (main run); 2026-12-11T12:04:44Z (repeat call)",
+  "repeat_cases": [
+    "T-002",
+    "T-004",
+    "T-008"
+  ],
+  "repeats": 3,
+  "note": "Reconstructed: the second harness call (repeats, optimized only) overwrote environment.json in the run folder. Values above come from the frozen record (eval/freeze.md), the COMMIT, gpu.txt and ollama-version.txt files in the run folder, and the run log."
+}
