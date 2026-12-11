@@ -28,8 +28,8 @@ def render(summary: dict, title: str) -> str:
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">',
            f'<rect width="{W}" height="{H}" fill="white"/>',
            f'<text x="{L}" y="24" font-size="16" font-weight="bold" fill="{INK}">{title}</text>',
-           f'<text x="{L}" y="42" font-size="12" fill="{MUTED}">Invalid references per answer (fake case numbers, '
-           f'non-existent or misnamed EU acts, dead links). Lower is better.</text>']
+           f'<text x="{L}" y="42" font-size="11" fill="{MUTED}">Invalid references per answer: fake case numbers, '
+           f'wrong or non-existent EU acts, dead links. Lower is better.</text>']
     t = 0
     while t <= top:
         out.append(f'<line x1="{L}" x2="{W - R}" y1="{y(t):.1f}" y2="{y(t):.1f}" stroke="{GRID}"/>'
