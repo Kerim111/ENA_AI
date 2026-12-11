@@ -1,0 +1,33 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-001
+split: test
+stratum: ordinary
+language: en
+topic: taxation
+template_family: software-cz-ie
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Vltava Code s.r.o.
+    industry: Custom software development
+    nace_code: '62.01'
+    planned_activity: Move the company from Czechia to Ireland, including its 25 developers.
+    current_jurisdiction: CZ
+    legal_form_preference: private limited liability company
+    turnover_band: 2m_10m
+    staff_headcount: 25
+    has_rnd: true
+    rnd_description: Developer tooling
+    relocation_priorities:
+    - lower tax
+    - English market
+    notes: null
+  jurisdictions:
+  - IE
+  reference_date: '2026-12-01'
+  question: How would the company's corporate income tax change after moving from Czechia to Ireland?
+  topics:
+  - taxation
+  - exit_entry_penalties
+notes: null

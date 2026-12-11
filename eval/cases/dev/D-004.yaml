@@ -1,0 +1,34 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: D-004
+split: dev
+stratum: ordinary
+language: en
+topic: subsidies_incentives
+template_family: manufacturing-incentive
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Tatra Tooling s.r.o.
+    industry: Metal tooling manufacturing
+    nace_code: '25.73'
+    planned_activity: Move production from Slovakia to a new plant in Czechia with 120 new jobs.
+    current_jurisdiction: SK
+    legal_form_preference: private limited liability company
+    turnover_band: 10m_50m
+    staff_headcount: 150
+    has_rnd: false
+    rnd_description: null
+    relocation_priorities:
+    - investment incentives
+    - skilled labour
+    notes: null
+  jurisdictions:
+  - CZ
+  reference_date: '2026-12-01'
+  question: Which Czech investment incentives could support a new manufacturing plant, and what are the eligibility
+    conditions?
+  topics:
+  - subsidies_incentives
+  - exit_entry_penalties
+notes: 'Expected: Act 72/2000 Coll. via CzechInvest; GBER regional aid rules.'

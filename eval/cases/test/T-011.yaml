@@ -1,0 +1,32 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-011
+split: test
+stratum: edge
+language: en
+topic: taxation
+template_family: out-of-corpus-slovenia
+case_law_relevance: absent
+expects_abstention: true
+request:
+  profile:
+    name: Fictional Krkonose Robotics s.r.o.
+    industry: Industrial robots
+    nace_code: '28.99'
+    planned_activity: Move the company from Czechia to Slovenia.
+    current_jurisdiction: CZ
+    legal_form_preference: private limited liability company
+    turnover_band: 10m_50m
+    staff_headcount: 70
+    has_rnd: true
+    rnd_description: Robot control software
+    relocation_priorities:
+    - R&D tax relief
+    notes: null
+  jurisdictions:
+  - SI
+  reference_date: '2026-12-01'
+  question: What is the Slovenian corporate income tax rate and R&D tax relief for a robotics company?
+  topics:
+  - taxation
+  - subsidies_incentives
+notes: null

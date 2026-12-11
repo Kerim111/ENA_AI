@@ -21,7 +21,7 @@ class Settings:
     embed_model: str = field(default_factory=lambda: _env("RELOC_EMBED_MODEL", "bge-m3"))
     # Ollama's default context is small and silently truncates the prompt. Always set it.
     num_ctx: int = field(default_factory=lambda: int(_env("RELOC_NUM_CTX", "16384")))
-    num_predict: int = field(default_factory=lambda: int(_env("RELOC_NUM_PREDICT", "4096")))
+    num_predict: int = field(default_factory=lambda: int(_env("RELOC_NUM_PREDICT", "8192")))
     temperature: float = field(default_factory=lambda: float(_env("RELOC_TEMPERATURE", "0.3")))
     top_p: float = field(default_factory=lambda: float(_env("RELOC_TOP_P", "0.8")))
     seed: int = field(default_factory=lambda: int(_env("RELOC_SEED", "42")))

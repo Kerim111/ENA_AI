@@ -1,0 +1,33 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-002
+split: test
+stratum: ordinary
+language: en
+topic: subsidies_incentives
+template_family: automotive-de-cz
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Ostwerk Zulieferteile GmbH
+    industry: Automotive parts
+    nace_code: '29.32'
+    planned_activity: Move production of plastic car parts from Germany to a new plant in Czechia.
+    current_jurisdiction: DE
+    legal_form_preference: private limited liability company
+    turnover_band: 10m_50m
+    staff_headcount: 200
+    has_rnd: false
+    rnd_description: null
+    relocation_priorities:
+    - investment incentives
+    - labour cost
+    notes: null
+  jurisdictions:
+  - CZ
+  reference_date: '2026-12-01'
+  question: What investment incentives does Czechia offer for a new automotive parts plant, and under what conditions?
+  topics:
+  - subsidies_incentives
+  - relocation_costs
+notes: null

@@ -1,0 +1,34 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-010
+split: test
+stratum: ordinary
+language: en
+topic: subsidies_incentives
+template_family: food-ie-cz
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Shannon Foods Ltd
+    industry: Dairy products
+    nace_code: '10.51'
+    planned_activity: Move dairy processing from Ireland to Czechia.
+    current_jurisdiction: IE
+    legal_form_preference: private limited company
+    turnover_band: 10m_50m
+    staff_headcount: 80
+    has_rnd: false
+    rnd_description: null
+    relocation_priorities:
+    - investment incentives
+    - EU market access
+    notes: null
+  jurisdictions:
+  - CZ
+  reference_date: '2026-12-01'
+  question: Can a food processing plant receive Czech investment incentives, and what job-creation or investment
+    thresholds apply?
+  topics:
+  - subsidies_incentives
+  - industry_regulation
+notes: null

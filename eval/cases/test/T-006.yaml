@@ -1,0 +1,36 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-006
+split: test
+stratum: difficult
+language: en
+topic: industry_regulation
+template_family: medtech-new-setup
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Pulse Devices
+    industry: Medical device manufacturing
+    nace_code: '26.60'
+    planned_activity: Set up the first EU company for a non-EU medical device start-up.
+    current_jurisdiction: null
+    legal_form_preference: private limited company
+    turnover_band: lt_2m
+    staff_headcount: 15
+    has_rnd: true
+    rnd_description: Wearable heart monitors
+    relocation_priorities:
+    - regulation
+    - R&D support
+    notes: null
+  jurisdictions:
+  - DE
+  - NL
+  - IE
+  reference_date: '2026-12-01'
+  question: Which company-law and capital requirements apply to founding a private limited company in Germany, the
+    Netherlands and Ireland?
+  topics:
+  - industry_regulation
+  - taxation
+notes: null

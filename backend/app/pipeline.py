@@ -19,7 +19,43 @@ from backend.app.llm.prompts import load_prompt
 from backend.app.retrieval.search import Retriever, build_query
 from backend.app.schemas import AnalyzeRequest, AnalyzeResponse, EvidenceChunk, ModelOutput, RunMeta
 
-OUTPUT_SCHEMA = ModelOutput.model_json_schema()
+# Size limits for the JSON schema sent to the model. Ollama turns the schema into a grammar, so these are
+# enforced during generation: a repetition loop (the same finding over and over, or a number that never
+# ends) has to stop instead of running into the output-token limit. Field names and types are unchanged.
+ARRAY_LIMITS = {"findings": 15, "related_case_law": 3, "dossier_checklist": 10, "unresolved_questions": 10}
+DEFAULT_ARRAY_LIMIT = 6
+STRING_LIMITS = {"claim": 600, "evidence_excerpt": 600, "relevant_holding": 600, "practical_implication": 400,
+                 "applicability_limitations": 400, "amount_text": 200, "source_title": 200, "source_url": 300,
+                 "case_id": 80, "court": 80, "jurisdiction": 4, "evidence_id": 8, "effective_date": 10,
+                 "decision_date": 10}
+DEFAULT_STRING_LIMIT = 300
+
+
+def bounded_schema(schema: dict) -> dict:
+    """Copy of a pydantic JSON schema with maxItems on arrays and maxLength on strings."""
+    import copy
+
+    out = copy.deepcopy(schema)
+
+    def limit(name: str, node: dict) -> None:
+        if node.get("type") == "array":
+            node["maxItems"] = ARRAY_LIMITS.get(name, DEFAULT_ARRAY_LIMIT)
+            items = node.get("items", {})
+            if items.get("type") == "string":
+                items["maxLength"] = DEFAULT_STRING_LIMIT
+        elif node.get("type") == "string" and "enum" not in node:
+            node["maxLength"] = STRING_LIMITS.get(name, DEFAULT_STRING_LIMIT)
+        for branch in node.get("anyOf", []):
+            if branch.get("type") == "string" and "enum" not in branch:
+                branch["maxLength"] = STRING_LIMITS.get(name, DEFAULT_STRING_LIMIT)
+
+    for definition in [out, *out.get("$defs", {}).values()]:
+        for name, node in definition.get("properties", {}).items():
+            limit(name, node)
+    return out
+
+
+OUTPUT_SCHEMA = bounded_schema(ModelOutput.model_json_schema())
 
 
 def render_profile(req: AnalyzeRequest) -> str:

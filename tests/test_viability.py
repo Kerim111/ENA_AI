@@ -1,11 +1,13 @@
 """Two-pillar logic: viability engine, pillar-aware retrieval and output safeguards."""
 
+import json
+
 import numpy as np
 import pytest
 import yaml
 
 from backend.app.config import ROOT, Settings
-from backend.app.llm.ollama_client import FakeLLM
+from backend.app.llm.ollama_client import MOCK_OUTPUT, FakeLLM
 from backend.app.pipeline import apply_safeguards, generate
 from backend.app.retrieval.search import Retriever, allowed_jurisdictions
 from backend.app.schemas import (AnalyzeRequest, CaseLawRef, EvalCase, EvidenceChunk, Finding, ModelOutput,
@@ -184,3 +186,13 @@ def test_effective_date_not_in_cited_evidence_is_cleared():
     w = apply_safeguards(out, REQ, ev)
     assert [f.effective_date for f in out.findings] == ["2016-08-08", None, "2027-01-01"]
     assert any("cleared: 1" in x for x in w)
+
+
+def test_output_schema_is_bounded_but_keeps_fields():
+    from backend.app.pipeline import OUTPUT_SCHEMA
+    assert OUTPUT_SCHEMA["properties"]["findings"]["maxItems"] == 15
+    f = OUTPUT_SCHEMA["$defs"]["Finding"]["properties"]
+    assert f["claim"]["maxLength"] == 600 and f["related_case_law"]["maxItems"] == 3
+    assert any(b.get("maxLength") == 200 for b in f["amount_text"]["anyOf"])
+    assert set(f) == set(Finding.model_fields)  # contract unchanged
+    ModelOutput.model_validate_json(json.dumps(MOCK_OUTPUT))

@@ -1,0 +1,34 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: D-002
+split: dev
+stratum: ordinary
+language: en
+topic: exit_entry_penalties
+template_family: ecommerce-exit-tax
+case_law_relevance: inconclusive
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Kiefer Online GmbH
+    industry: Online retail of outdoor equipment
+    nace_code: '47.91'
+    planned_activity: Move the company's tax residence and its warehouse stock from Germany to the Netherlands.
+    current_jurisdiction: DE
+    legal_form_preference: private limited company
+    turnover_band: 10m_50m
+    staff_headcount: 60
+    has_rnd: false
+    rnd_description: null
+    relocation_priorities:
+    - low exit costs
+    - logistics hub access
+    notes: null
+  jurisdictions:
+  - NL
+  reference_date: '2026-12-01'
+  question: Would Germany tax unrealised gains on the stock and intangible assets when the company leaves, and can
+    that exit tax be paid in instalments?
+  topics:
+  - exit_entry_penalties
+  - taxation
+notes: 'Expected: ATAD 2016/1164 Art. 5 (exit taxation, instalments); national transposition to be checked.'

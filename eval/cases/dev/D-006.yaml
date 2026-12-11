@@ -1,0 +1,33 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: D-006
+split: dev
+stratum: edge
+language: en
+topic: relocation_costs
+template_family: out-of-corpus-malta
+case_law_relevance: absent
+expects_abstention: true
+request:
+  profile:
+    name: Fictional Brnoware s.r.o.
+    industry: Game development
+    nace_code: '58.21'
+    planned_activity: Move the whole studio (20 staff) from Czechia to Malta.
+    current_jurisdiction: CZ
+    legal_form_preference: private limited liability company
+    turnover_band: 2m_10m
+    staff_headcount: 20
+    has_rnd: true
+    rnd_description: Game engine tools
+    relocation_priorities:
+    - tax
+    - English-speaking staff
+    notes: null
+  jurisdictions:
+  - MT
+  reference_date: '2026-12-01'
+  question: What would it cost to relocate the studio to Malta, including Maltese tax incentives for game developers?
+  topics:
+  - relocation_costs
+  - subsidies_incentives
+notes: 'Malta is outside the curated corpus: a good answer says the evidence is missing instead of inventing rules.'

@@ -128,6 +128,38 @@ A/B supports an estimate of the **end-to-end added value of the selected retriev
 
 **Repeated-run cases:** 6 held-out cases, run 3 times per system/condition to measure response variation; repeats are **not** extra unique cases.
 
+### E.1 Revised benchmark (pre-registered 11 December 2026, before the test run)
+
+The 60-case plan was not feasible by the deadline: one model run takes 3–6 minutes on the available laptop
+(about 27 hours for the full plan) and human gold answer keys could not be written and checked in time.
+The plan was therefore reduced **before any test case was run**:
+
+| Split | Cases | Use |
+| --- | ---: | --- |
+| Development | 6 (D-001 – D-006) | Testing the pipeline and the automatic checks |
+| Validation | 0 | Dropped: no prompt is selected; all three prompt variants are reported on the test set |
+| Test | 12 (T-001 – T-012) | Primary result: 3 prompts × RAG off/on = 72 runs |
+| Repeats | 3 test cases (T-002, T-004, T-008) | Optimized prompt, RAG off/on, 3 seeds each (12 extra runs) |
+
+Test strata: 5 ordinary, 5 difficult, 1 edge (jurisdiction outside the corpus), 1 ambiguous (too vague to
+answer). All cases are in English with fictional companies; 3 have relevant CJEU case law, 2 inconclusive.
+Two cases (T-011, T-012) expect the system to say that evidence is missing.
+
+**Primary measure (changed):** because there are no human gold keys, EGFA is **not measured**. The primary
+measure is the number of **invalid references per answer**, checked deterministically against official
+sources by `eval/harness/autocheck.py`: CJEU case numbers and EU acts that do not exist in the EU Publications
+Office repository (CELLAR), real act numbers cited as the wrong kind of act, and links that do not resolve. It
+is compared per case, RAG on minus RAG off, with a bootstrap 95% interval. **Secondary measures:** findings
+grounded in retrieved evidence, findings labelled "supported" without retrieved evidence (over-claiming),
+case-law entries whose date or party name contradicts the official record, quoted amounts that can be found
+in the cited text, coverage of the requested country × topic cells, behaviour on abstention cases, failures,
+latency and output length. None of these decide whether a legal statement is correct.
+
+**Deviation from the original protocol:** the test cases were drafted by Claude Code (an AI agent), not
+written independently by the team, so they are not hidden from the system's developer. Mitigation: the cases
+contain no answers, the prompts, model, options and corpus were frozen before the test run
+(`eval/freeze.md`), and nothing was changed after seeing test outputs.
+
 | Stratum | Planned number | Actual number | How selected |
 | --- | ---: | --- | --- |
 | Ordinary | 30 | TBD | Common incorporation/regulatory questions with clear official references |
@@ -328,23 +360,40 @@ Use **synthetic company profiles** for development and testing. Do not ingest id
 
 ## K. Pilot review
 
-**Pilot size:** 6–8 development cases proposed; results **TBD**.
+**Pilot size:** 6 development cases written (D-001 – D-006); 2 were run in all 6 conditions on 11 December 2026
+(`eval/runs/dev-20261211`, `eval/runs/dev2-20261211`). D-002 – D-005 were not run, to leave time for the test run.
+Earlier single-case runs on D-001 (24 November) shaped prompt versions structured v3 / optimized v4.
 
 **What failed in the pilot?**
 
-Not conducted. Inspect source availability, eligibility caveats, jurisdiction selection, dated citation validity, judgment relevance and legal status, adversarial web content, response schema and scoring agreement.
+- 3 of the first 9 runs stopped at the 4,096-token output limit. Two were long but valid answers with retrieval
+  (about 17,000 characters of indented JSON); one was a degenerate loop (`0.0000.0000…` in an amount field).
+- Without retrieval the model cited a CJEU case that does not exist (C-503/12), called Directive 2019/1151 a
+  "Regulation", and gave links to non-existent pages (for example `mf.gov.sk`, `sdpas.sk`, a mistyped CELEX id).
+- Without retrieval the JSON prompts labelled every finding "supported" (24 of 24), although nothing was retrieved.
 
 **Which cases were rewritten or removed?**
 
-None yet. Document every revision and reason; exclude ambiguous cases only with a defensible rule, not because a system answered them badly.
+None. D-002 – D-005 remain unused development cases.
 
 **Which metric or rubric changes were made?**
 
-None yet. Finalize EGFA denominator, matching rules, critical-error grading and missing-information scoring before held-out evaluation.
+- EGFA replaced as the primary measure by deterministic reference checks (see E.1), because no gold keys exist.
+- Checker fixes from the pilot: a CELEX id inside a link is checked once (as the link, not also as an act); a real
+  act number cited as the wrong kind of act counts as *misidentified*, separate from *fabricated*; government
+  hosts of the pilot states count as official.
+- Model option change: `num_predict` 4,096 → 8,192. Re-running D-001 (structured, RAG on) showed this alone does not
+  help: the model repeated near-identical EU findings 47 times until 8,192 tokens (879 s). The cause is a
+  repetition loop, not long valid answers.
+- Output schema limits: the JSON schema sent to the model now caps lists (15 findings, 3 case-law entries per
+  finding, 6–10 items in other lists) and string lengths. Ollama enforces the schema as a grammar, so loops must
+  stop. Field names and types are unchanged.
 
 **What evidence supports freezing the benchmark?**
 
-Pending: coverage table, independent annotation agreement, tested evidence links, validated answer keys (including case-law annotations for relevant scenarios), prompt freeze and code/corpus snapshot.
+The pipeline completed in all six conditions on the pilot cases, the automatic checks reproduce known errors
+from the November run, 46 unit tests pass, and the prompts, model, options and corpus snapshot are recorded in
+`eval/freeze.md` before the test run.
 
 **What remains uncertain?**
 

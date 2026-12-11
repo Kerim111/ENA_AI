@@ -1,0 +1,35 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-009
+split: test
+stratum: difficult
+language: en
+topic: exit_entry_penalties
+template_family: pharma-aid-de-ie
+case_law_relevance: inconclusive
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Rheinpharm GmbH
+    industry: Generic pharmaceuticals
+    nace_code: '21.20'
+    planned_activity: Move the company and its production line from Germany to Ireland three years after receiving
+      regional investment aid in Germany.
+    current_jurisdiction: DE
+    legal_form_preference: private limited liability company
+    turnover_band: 10m_50m
+    staff_headcount: 110
+    has_rnd: true
+    rnd_description: Formulation research
+    relocation_priorities:
+    - tax
+    - pharma cluster
+    notes: null
+  jurisdictions:
+  - IE
+  reference_date: '2026-12-01'
+  question: Could moving the production line out of Germany trigger repayment of the regional investment aid, and
+    what EU state-aid rules on keeping the investment apply?
+  topics:
+  - exit_entry_penalties
+  - subsidies_incentives
+notes: null

@@ -1,0 +1,33 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-005
+split: test
+stratum: ordinary
+language: en
+topic: relocation_costs
+template_family: logistics-nl-sk
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Delta Freight B.V.
+    industry: Road freight logistics
+    nace_code: '49.41'
+    planned_activity: Move the operations centre and 30 staff from the Netherlands to Slovakia.
+    current_jurisdiction: NL
+    legal_form_preference: private limited company
+    turnover_band: 10m_50m
+    staff_headcount: 90
+    has_rnd: false
+    rnd_description: null
+    relocation_priorities:
+    - labour cost
+    - central location
+    notes: null
+  jurisdictions:
+  - SK
+  reference_date: '2026-12-01'
+  question: What one-off costs and formalities should the company expect when moving its operations centre to Slovakia?
+  topics:
+  - relocation_costs
+  - legal_transfer_costs
+notes: null

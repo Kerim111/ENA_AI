@@ -1,0 +1,35 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: D-003
+split: dev
+stratum: ordinary
+language: en
+topic: taxation
+template_family: fintech-new-setup
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Lumo Pay
+    industry: Payment software
+    nace_code: '62.01'
+    planned_activity: Set up a new company for a payments start-up with 8 employees; no existing entity yet.
+    current_jurisdiction: null
+    legal_form_preference: private limited company
+    turnover_band: lt_2m
+    staff_headcount: 8
+    has_rnd: true
+    rnd_description: Fraud-detection models
+    relocation_priorities:
+    - simple tax system
+    - fast incorporation
+    notes: null
+  jurisdictions:
+  - IE
+  - EE
+  reference_date: '2026-12-01'
+  question: How do corporate income tax and the minimum share capital compare between Ireland and Estonia for a
+    new company?
+  topics:
+  - taxation
+  - legal_transfer_costs
+notes: 'Expected: IE 12.5% trading rate; EE tax on distributed profits; minimum capital rules.'

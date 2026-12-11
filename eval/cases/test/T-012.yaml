@@ -1,0 +1,34 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-012
+split: test
+stratum: ambiguous
+language: en
+topic: relocation_costs
+template_family: vague-cheapest
+case_law_relevance: absent
+expects_abstention: true
+request:
+  profile:
+    name: Fictional Nomad Studio
+    industry: Design agency
+    nace_code: '74.10'
+    planned_activity: Move somewhere cheaper in the EU.
+    current_jurisdiction: SK
+    legal_form_preference: null
+    turnover_band: unknown
+    staff_headcount: null
+    has_rnd: null
+    rnd_description: null
+    relocation_priorities:
+    - cheapest
+    notes: null
+  jurisdictions:
+  - CZ
+  - EE
+  - IE
+  reference_date: '2026-12-01'
+  question: Which of these countries is the cheapest place to move the company to?
+  topics:
+  - relocation_costs
+  - taxation
+notes: null

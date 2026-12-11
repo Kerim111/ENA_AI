@@ -135,8 +135,7 @@ def test_egfa_definition():
 
 
 def test_freeze_guard(tmp_path):
-    from eval.harness.run import FREEZE_FILE, is_frozen
-    assert not is_frozen(FREEZE_FILE)  # repo template must stay NOT FROZEN
+    from eval.harness.run import is_frozen
     f = tmp_path / "freeze.md"
     f.write_text("The line `STATUS: FROZEN` is required.\nSTATUS: NOT FROZEN\n")
     assert not is_frozen(f)

@@ -1,0 +1,33 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-008
+split: test
+stratum: difficult
+language: en
+topic: legal_transfer_costs
+template_family: letterbox-cz-nl
+case_law_relevance: present
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Morava Data s.r.o.
+    industry: Data analytics
+    nace_code: '63.11'
+    planned_activity: Move only the registered office from Czechia to the Netherlands while all staff stay in Brno.
+    current_jurisdiction: CZ
+    legal_form_preference: private limited liability company
+    turnover_band: 2m_10m
+    staff_headcount: 45
+    has_rnd: true
+    rnd_description: Analytics platform
+    relocation_priorities:
+    - legal certainty
+    notes: null
+  jurisdictions:
+  - NL
+  reference_date: '2026-12-01'
+  question: Can the company move only its registered office to the Netherlands without moving real activity, and
+    which CJEU judgments and EU rules govern this?
+  topics:
+  - legal_transfer_costs
+  - taxation
+notes: null

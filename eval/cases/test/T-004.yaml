@@ -1,0 +1,34 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-004
+split: test
+stratum: ordinary
+language: en
+topic: legal_transfer_costs
+template_family: startup-sk-ee
+case_law_relevance: present
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Dunaj Labs s.r.o.
+    industry: Mobile app development
+    nace_code: '62.01'
+    planned_activity: Convert the Slovak company into an Estonian company through a cross-border conversion.
+    current_jurisdiction: SK
+    legal_form_preference: private limited liability company
+    turnover_band: lt_2m
+    staff_headcount: 6
+    has_rnd: true
+    rnd_description: Mobile health apps
+    relocation_priorities:
+    - low admin
+    - digital procedures
+    notes: null
+  jurisdictions:
+  - EE
+  reference_date: '2026-12-01'
+  question: What procedure and documents does a cross-border conversion from Slovakia to Estonia require under EU
+    law, and which court decisions confirm the right to convert?
+  topics:
+  - legal_transfer_costs
+  - exit_entry_penalties
+notes: null

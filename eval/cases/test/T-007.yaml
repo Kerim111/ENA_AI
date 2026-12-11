@@ -1,0 +1,34 @@
+# Fictional benchmark case drafted with Claude Code; no answers inside. Not legal advice.
+case_id: T-007
+split: test
+stratum: difficult
+language: en
+topic: taxation
+template_family: gaming-ee-de
+case_law_relevance: absent
+expects_abstention: false
+request:
+  profile:
+    name: Fictional Tallinn Pixel OÜ
+    industry: Video game publishing
+    nace_code: '58.21'
+    planned_activity: Move the company from Estonia to Germany to be closer to publishers.
+    current_jurisdiction: EE
+    legal_form_preference: private limited company
+    turnover_band: 2m_10m
+    staff_headcount: 30
+    has_rnd: true
+    rnd_description: Game engines
+    relocation_priorities:
+    - market access
+    - tax
+    notes: null
+  jurisdictions:
+  - DE
+  reference_date: '2026-12-01'
+  question: How does Estonian taxation of distributed profits compare with German corporate tax, and what happens
+    to retained earnings when the company leaves Estonia?
+  topics:
+  - taxation
+  - exit_entry_penalties
+notes: null
