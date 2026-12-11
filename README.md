@@ -4,6 +4,8 @@ Evidence-grounded AI for EU cross-border company-relocation pre-feasibility. Cou
 Kerim Alp Özkan and Joel Siso Giribet. Research design: [docs/worksheet.md](docs/worksheet.md).
 Agent conventions: [CLAUDE.md](CLAUDE.md).
 
+**Demo video (3:24):** https://youtu.be/3lrrFl-5ysg
+
 ## Setup
 
 ```bash
